@@ -62,6 +62,21 @@ function loadUsers() {
 
 // Neune Benutzer anlegen
 document
+  .getElementById("newUserBtn")
+  .addEventListener("click", () => {
+
+    const area =
+      document.getElementById("newUserArea");
+
+    if (area.style.display === "none") {
+      area.style.display = "block";
+    } else {
+      area.style.display = "none";
+    }
+
+});
+
+document
 .getElementById("saveUserBtn")
 .addEventListener("click",
 async () => {
@@ -162,9 +177,15 @@ ref(db,"coffeeList"),
           <td>${amount.toFixed(2)} €</td>
           <td>
               <button
-              class="payButton"
-              onclick="resetUser('${name}')">
-              Bezahlt
+                class="payButton"
+                onclick="resetUser('${name}')">
+                Bezahlen
+              </button>
+
+              <button
+                class="deleteButton"
+                onclick="deleteUser('${name}')">
+                Löschen
               </button>
           </td>
       </tr>
@@ -223,7 +244,37 @@ window.resetUser = async function(name) {
       count: 0
     }
   );
+    // Webseite öffnen
+  window.open(
+    "https://www.paypal.me/CoffeeforZF",
+    "_blank"
+  );
 };
+
+//Benutzer loeschen
+window.deleteUser = async function(name) {
+
+  const confirmDelete =
+    confirm(
+      `Benutzer "${name}" wirklich löschen?`
+    );
+
+  if (!confirmDelete) {
+    return;
+  }
+
+  await set(
+    ref(db, "coffeeList/" + name),
+    null
+  );
+
+  await set(
+    ref(db, "users/" + name),
+    null
+  );
+
+};
+
 
 loadUsers();
 loadCoffeeList();
