@@ -23,6 +23,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+console.log("APP GESTARTET");
 
 const coffeePrice = 0.20;
 
@@ -180,37 +181,48 @@ ref(db,"coffeeList"),
 }
 
 //Bezahlbutton
-window.resetUser =
-async function(name){
+window.resetUser = async function(name) {
 
   const snapshot =
-  await get(
-    ref(db,"coffeeList/"+name)
-  );
+    await get(
+      ref(db, "coffeeList/" + name)
+    );
+
+  if (!snapshot.exists()) {
+    return;
+  }
+
+  const data = snapshot.val();
 
   const count =
-  snapshot.val().count;
+    Number(data.count || 0);
 
   const amount =
-  count * coffeePrice;
+    Number(count * coffeePrice);
+
+  console.log(
+    "Reset:",
+    name,
+    count,
+    coffeePrice,
+    amount
+  );
 
   await push(
-    ref(db,"payments"),
+    ref(db, "payments"),
     {
-      name,
-      amount,
-      date:
-      new Date().toISOString()
+      name: name,
+      amount: amount,
+      date: new Date().toISOString()
     }
   );
 
   await set(
-    ref(db,"coffeeList/"+name),
+    ref(db, "coffeeList/" + name),
     {
-      count:0
+      count: 0
     }
   );
-
 };
 
 loadUsers();
