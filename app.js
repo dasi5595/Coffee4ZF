@@ -80,6 +80,8 @@ document
 .getElementById("saveUserBtn")
 .addEventListener("click",
 async () => {
+
+  document.getElementById("newUserArea").style.display = "none";
   
   const name =
   document
