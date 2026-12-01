@@ -77,46 +77,48 @@ document
 });
 
 document
-.getElementById("saveUserBtn")
-.addEventListener("click",
-async () => {
+  .getElementById("saveUserBtn")
+  .addEventListener("click", async () => {
 
-  document.getElementById("newUserArea").style.display = "none";
-  
-  const name =
-  document
-  .getElementById("newUserName")
-  .value
-  .trim();
+    const name =
+      document
+        .getElementById("newUserName")
+        .value
+        .trim();
 
-  
-  if (!name) {
+    if (!name) {
       alert("Bitte einen Namen eingeben.");
       return;
-  }
-  
-  const existingUser = await get(
+    }
+
+    const existingUser = await get(
       ref(db, "users/" + name)
-  );
-  
-  if (existingUser.exists()) {
+    );
+
+    if (existingUser.exists()) {
       alert("Benutzer existiert bereits.");
       return;
-  }
-
-  await set(
-    ref(db,"users/"+name),
-    true
-  );
-
-  await set(
-    ref(db,"coffeeList/"+name),
-    {
-      count:0
     }
-  );
-  
-});
+
+    await set(
+      ref(db, "users/" + name),
+      true
+    );
+
+    await set(
+      ref(db, "coffeeList/" + name),
+      {
+        count: 0
+      }
+    );
+
+    // Eingabefeld leeren
+    document.getElementById("newUserName").value = "";
+
+    // Bereich wieder ausblenden
+    document.getElementById("newUserArea").style.display = "none";
+
+  });
 
 //Kaffee hinzufuegen
 document
