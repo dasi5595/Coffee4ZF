@@ -263,6 +263,15 @@ window.deleteUser = async function(name) {
     return;
   }
 
+  await push(
+    ref(db, "deletes"),
+    {
+      name: name,
+      amount: amount,
+      date: new Date().toISOString()
+    }
+  );
+  
   await set(
     ref(db, "coffeeList/" + name),
     null
