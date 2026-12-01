@@ -238,12 +238,12 @@ window.resetUser = async function(name) {
     Number(count * coffeePrice);
   
   // PAYPAL.ME
-  if (!confirm("Zahlung von " + amount.toFixed(2) + " € öffnen?")) {
+  if (!confirm(`Zahlung von ${amount.toFixed(2)} € öffnen?`)) {
       return;
   }
   
   window.open(
-    "https://www.paypal.me/CoffeeforZF/" + amount.toFixed(2),
+    "https://www.paypal.me/CoffeeforZF/" + amount.toFixed(2).replace(".", ","),
     "_blank"
   );
   
