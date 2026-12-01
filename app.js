@@ -14,6 +14,7 @@ import {
 const firebaseConfig = {
   apiKey: "AIzaSyBF9QglAlIuT4wTYibtrkpGxFVS9nX4or8",
   authDomain: "coffee4zf-c09b4.firebaseapp.com",
+  databaseURL: "https://coffee4zf-c09b4-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "coffee4zf-c09b4",
   storageBucket: "coffee4zf-c09b4.firebasestorage.app",
   messagingSenderId: "602191632333",
@@ -23,7 +24,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-const coffeePrice = 0.50;
+const coffeePrice = 0.20;
 
 const tableBody =
 document.getElementById("tableBody");
@@ -87,7 +88,7 @@ async () => {
 
 });
 
-//Kaffee hinzufügen
+//Kaffee hinzufuegen
 document
 .getElementById("addCoffeeBtn")
 .addEventListener("click",
