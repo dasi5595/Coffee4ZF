@@ -236,12 +236,17 @@ window.resetUser = async function(name) {
 
   const amount =
     Number(count * coffeePrice);
-
-  // Webseite öffnen
+  
+  // PAYPAL.ME
+  if (!confirm("Zahlung von " + amount.toFixed(2) + " € öffnen?")) {
+      return;
+  }
+  
   window.open(
-    "https://www.paypal.me/CoffeeforZF/"+amount.toString(),
+    "https://www.paypal.me/CoffeeforZF/" + amount.toFixed(2),
     "_blank"
   );
+  
   console.log(
     "Reset:",
     name,
