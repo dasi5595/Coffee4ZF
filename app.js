@@ -101,10 +101,8 @@ async () => {
       count:0
     }
 
-  const area =
-    document.getElementById("newUserArea");
-  
-  area.style.display = "none";
+ document.getElementById("newUserArea")
+    .style.display = "none";
   );
 
 });
