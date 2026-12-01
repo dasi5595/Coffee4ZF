@@ -81,6 +81,15 @@ document
 .addEventListener("click",
 async () => {
 
+  const area =
+      document.getElementById("newUserArea");
+
+    if (area.style.display === "none") {
+      area.style.display = "block";
+    } else {
+      area.style.display = "none";
+    }
+  
   const name =
   document
   .getElementById("newUserName")
@@ -100,10 +109,6 @@ async () => {
     {
       count:0
     }
-
- document.getElementById("newUserArea")
-    .style.display = "none";
-  );
 
 });
 
