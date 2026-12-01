@@ -89,8 +89,20 @@ async () => {
   .value
   .trim();
 
-  if(!name)
-    return;
+  
+  if (!name) {
+      alert("Bitte einen Namen eingeben.");
+      return;
+  }
+  
+  const existingUser = await get(
+      ref(db, "users/" + name)
+  );
+  
+  if (existingUser.exists()) {
+      alert("Benutzer existiert bereits.");
+      return;
+  }
 
   await set(
     ref(db,"users/"+name),
@@ -102,7 +114,8 @@ async () => {
     {
       count:0
     }
-
+  );
+  
 });
 
 //Kaffee hinzufuegen
