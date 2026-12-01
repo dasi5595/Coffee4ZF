@@ -56,3 +56,12 @@ th,td{
   background:#c62828;
 }
 
+.deleteButton{
+  background:#555;
+  margin-top:5px;
+}
+
+.deleteButton:hover{
+  background:#333;
+}
+

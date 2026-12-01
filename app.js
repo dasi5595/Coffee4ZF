@@ -23,7 +23,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
-console.log("APP GESTARTET");
+console.log("APP ERFOLGREICH GESTARTET");
 
 const coffeePrice = 0.20;
 
